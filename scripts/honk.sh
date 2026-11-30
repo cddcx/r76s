@@ -19,7 +19,7 @@ fi
 
 # 执行克隆
 echo "📦 克隆 luci-app-honk..."
-git clone https://github.com/QiuSimons/luci-app-honk "$TARGET_CLONE_DIR"
+git clone https://github.com/QiuSimons/luci-app-daeuniverse "$TARGET_CLONE_DIR"
 
 # 2. 检查预编译文件是否存在
 if [ -s "$HONK_OUT" ]; then
