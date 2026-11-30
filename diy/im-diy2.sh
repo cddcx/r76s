@@ -119,6 +119,9 @@ CONFIG_KERNEL_FUNCTION_TRACER=y
 CONFIG_KERNEL_DYNAMIC_FTRACE=y
 # Rockchip 系列 SoC 硬件加密加速驱动的总开关‌
 CONFIG_CRYPTO_DEV_ROCKCHIP=y
+# GPU
+CONFIG_PACKAGE_kmod-drm-rockchip=y
+CONFIG_PACKAGE_kmod-drm-panfrost=y
 ' >>  ./.config
 
 sed -i 's/# CONFIG_CRYPTO_DEV_ROCKCHIP is not set/CONFIG_CRYPTO_DEV_ROCKCHIP=y/g' target/linux/rockchip/armv8/config-6.18
