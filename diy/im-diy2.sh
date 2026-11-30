@@ -121,6 +121,7 @@ CONFIG_KERNEL_DYNAMIC_FTRACE=y
 CONFIG_CRYPTO_DEV_ROCKCHIP=y
 ' >>  ./.config
 
+sed -i 's/# CONFIG_CRYPTO_DEV_ROCKCHIP is not set/CONFIG_CRYPTO_DEV_ROCKCHIP=y/g' target/linux/rockchip/armv8/config-6.18
 # 自定义默认配置
 #sed -i '/exit 0$/d' package/emortal/default-settings/files/99-default-settings
 #cat ${GITHUB_WORKSPACE}/default-settings >> package/emortal/default-settings/files/99-default-settings
