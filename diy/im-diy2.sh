@@ -103,7 +103,12 @@ sed -i "s/DEFAULT_PACKAGES.router:=/DEFAULT_PACKAGES.router:=bash curl default-s
 #git clone https://github.com/sbwml/packages_lang_golang -b 26.x feeds/packages/lang/golang
 
 # nanopc-t6
-echo '# 启用 eBPF 支持
+echo '# Target System
+CONFIG_TARGET_rockchip=y
+CONFIG_TARGET_rockchip_armv8=y
+CONFIG_TARGET_DEVICE_rockchip_armv8_DEVICE_friendlyarm_nanopi-r76s=y
+
+# 启用 eBPF 支持
 CONFIG_DEVEL=y
 CONFIG_BPF_TOOLCHAIN_HOST=y
 # CONFIG_BPF_TOOLCHAIN_NONE is not set
@@ -113,15 +118,32 @@ CONFIG_KERNEL_DEBUG_INFO=y
 CONFIG_KERNEL_DEBUG_INFO_BTF=y
 # CONFIG_KERNEL_DEBUG_INFO_REDUCED is not set
 CONFIG_KERNEL_XDP_SOCKETS=y
+
 # 原生 UDP 接收追踪
 CONFIG_KERNEL_FTRACE=y
 CONFIG_KERNEL_FUNCTION_TRACER=y
 CONFIG_KERNEL_DYNAMIC_FTRACE=y
-# Rockchip 系列 SoC 硬件加密加速驱动的总开关‌
-CONFIG_CRYPTO_DEV_ROCKCHIP=y
+
 # GPU
-CONFIG_PACKAGE_kmod-drm-rockchip=y
-CONFIG_PACKAGE_kmod-drm-panfrost=y
+# Kernel Crypto Drivers
+CONFIG_CRYPTO_DEV_ROCKCHIP=y
+CONFIG_CRYPTO_DEV_ROCKCHIP2=y
+CONFIG_HW_RANDOM_ROCKCHIP=y
+
+# Algorithms
+CONFIG_CRYPTO_AES=y
+CONFIG_CRYPTO_GCM=y
+CONFIG_CRYPTO_SM4=y
+CONFIG_CRYPTO_SM3=y
+
+# ARM64 CE Acceleration
+CONFIG_ARM64_CRYPTO=y
+CONFIG_CRYPTO_AES_ARM64_CE=y
+CONFIG_CRYPTO_AES_ARM64_CE_GCM=y
+
+# User Space Libraries
+CONFIG_PACKAGE_libopenssl-afalg_sync=y
+
 ' >>  ./.config
 
 sed -i 's/# CONFIG_CRYPTO_DEV_ROCKCHIP is not set/CONFIG_CRYPTO_DEV_ROCKCHIP=y/g' target/linux/rockchip/armv8/config-6.18
