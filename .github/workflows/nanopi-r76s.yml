@@ -128,7 +128,7 @@ jobs:
         git clone $REPO_URL -b ${{env.REPO_BRANCH}} openwrt
         ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
 
-    - name: 加载diy.sh
+    - name: 加载diy01.sh
       run: |
         chmod +x $DIY_P01_SH
         cd openwrt
