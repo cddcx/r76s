@@ -25,6 +25,13 @@ on:
         type: choice
         options: [ r76s.config, im-r76s.config ]
         
+      diy01_s:
+        description: '自定义diy01'
+        default: 'im-diy01.sh'
+        required: true
+        type: choice
+        options: [ op-diy01.sh, im-diy01.sh ]
+        
       diy1_s:
         description: '自定义diy1'
         default: 'im-diy1.sh'
@@ -61,6 +68,7 @@ jobs:
       REPO_URL: ${{github.event.inputs.URL}}
       REPO_BRANCH: ${{github.event.inputs.branch}}
       CONFIG_FILE: configs/${{github.event.inputs.config_s}}
+      DIY_P01_SH: diy/${{github.event.inputs.diy01_s}}
       DIY_P1_SH: diy/${{github.event.inputs.diy1_s}}
       DIY_P2_SH: diy/${{github.event.inputs.diy2_s}}
       TARGET_DEVICE: ${{github.event.inputs.target}}
@@ -120,6 +128,12 @@ jobs:
         git clone $REPO_URL -b ${{env.REPO_BRANCH}} openwrt
         ln -sf /workdir/openwrt $GITHUB_WORKSPACE/openwrt
 
+    - name: 加载diy.sh
+      run: |
+        chmod +x $DIY_P01_SH
+        cd openwrt
+        $GITHUB_WORKSPACE/$DIY_P01_SH
+        
     - name: 加载diy.sh
       run: |
         [ -e $FEEDS_CONF ] && mv $FEEDS_CONF openwrt/feeds.conf.default
