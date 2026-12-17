@@ -97,7 +97,6 @@ jobs:
       run: |
         sudo -E apt-get -qq update
         sudo /bin/bash -c "$(curl -sL https://git.io/vokNn)"
-        sudo -E apt-get install zig
         #sudo -E apt-fast -y -qq install gcc-15 g++-15
         sudo -E apt-fast -y -qq install asciidoc bash bcc bin86 binutils bison bzip2 clang-15 file flex g++ g++-multilib gawk gcc-multilib gettext git golang-go gzip help2man \
         intltool libbpf-dev libboost-dev libelf-dev libncurses-dev libssl-dev libthread-queue-any-perl libusb-dev libxml-parser-perl linux-tools-generic llvm-15 \
@@ -113,6 +112,11 @@ jobs:
         sudo mkdir -p /workdir
         sudo chown $USER:$GROUPS /workdir
 
+    - name: Install Zig
+      uses: goto-bus-stop/setup-zig@v1
+      with:
+        version: 0.13.0  # 请根据 honk 项目要求调整版本
+        
     - name: 下载源码
       working-directory: /workdir
       run: |
