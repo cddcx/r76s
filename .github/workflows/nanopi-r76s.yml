@@ -214,8 +214,7 @@ jobs:
       run: |
         make defconfig
         make download -j$(nproc)
-        find dl -size -1024c -exec ls -l {} \;
-        find dl -size -1024c -exec rm -f {} \;
+        find dl -maxdepth 1 -type f -size -1024c -printf '%s\t%p\n' -exec rm -f {} + || true
 
     - name: 编译固件
       working-directory: ./openwrt
